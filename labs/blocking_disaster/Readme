@@ -1,0 +1,10 @@
+I/O Wait Time & Sleep Behavior: 
+During an I/O wait, the CPU is idle with respect to that task,
+
+waiting on external hardware or kernel timers. 
+await asyncio.sleep(1) registers a timer with the event loop 
+and immediately yields control back so other coroutines 
+can run on the same thread. Conversely, time.sleep(1) invokes
+ an OS-level blocking syscall that suspends the entire 
+ Python thread, 
+halting the event loop until the kernel wakes the thread.
